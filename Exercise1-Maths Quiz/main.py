@@ -20,13 +20,14 @@ root.resizable(1, 1)
 
 # build resource paths relative to this script
 here = os.path.dirname(os.path.abspath(__file__))
-img_dir = os.path.join(here, "Resources", "Images")
-snd_dir = os.path.join(here, "Resources", "Audio")
-best_path = os.path.join(here, "best_score.json")
+res_dir = os.path.join(here, "Resources")
+img_dir = os.path.join(res_dir, "Images")
+snd_dir = os.path.join(res_dir, "Audio")
+best_path = os.path.join(res_dir, "best_score.json")
 
-# set custom window icon when present
+# set custom window icon from Resources when present
 try:
-    root.iconbitmap(os.path.join(here, "app_icon.ico"))
+    root.iconbitmap(os.path.join(res_dir, "app_icon.ico"))
 except:
     pass
 
@@ -40,7 +41,7 @@ GREY = "#777777"
 PALE_PURPLE = "#F1EAFE"
 
 
-# read best score from json file
+# read best score from json file in Resources
 def load_best():
     try:
         with open(best_path, "r") as f:
@@ -50,9 +51,10 @@ def load_best():
         return 0
 
 
-# save best score to json file
+# save best score to json file in Resources
 def save_best(val):
     try:
+        os.makedirs(res_dir, exist_ok=True)
         with open(best_path, "w") as f:
             json.dump({"best_score": val}, f)
     except:
